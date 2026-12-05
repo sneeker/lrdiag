@@ -1,0 +1,8 @@
+(executable
+ (name bundle)
+ (modes js)
+ (libraries lrui)
+ (js_of_ocaml
+  (compilation_mode whole_program)
+  (sourcemap no)
+  (flags (--opt 3))))
