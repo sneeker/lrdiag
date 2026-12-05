@@ -1,0 +1,3 @@
+(library
+ (name lrui)
+ (libraries lrcore js_of_ocaml yojson))
