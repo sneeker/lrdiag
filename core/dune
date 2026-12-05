@@ -1,0 +1,4 @@
+(library
+ (name lrcore)
+ (public_name lrdiag.core)
+ (libraries yojson))
