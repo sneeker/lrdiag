@@ -1,0 +1,21 @@
+(library
+ (name lrdiag)
+ (libraries lrcore menhirSdk yojson unix))
+
+(rule
+ (targets fonts.ml)
+ (deps fonts/serif.woff2 fonts/italic.woff2 fonts/mono.woff2 fonts/code.ttf fonts/codeitalic.ttf)
+ (action
+  (with-stdout-to fonts.ml (run ../gen/embed.exe %{deps}))))
+
+(rule
+ (targets otf.ml)
+ (deps fonts/dserif.otf fonts/ditalic.otf fonts/dmono.otf)
+ (action
+  (with-stdout-to otf.ml (run ../gen/embed.exe --raw %{deps}))))
+
+(rule
+ (targets bundle.ml)
+ (deps ../report/bundle.bc.js)
+ (action
+  (with-stdout-to bundle.ml (run ../gen/embed.exe --raw %{deps}))))
