@@ -1,0 +1,11 @@
+(copy_files ../../test/arith.mly)
+(copy_files ../../example/config.mly)
+(copy_files ../../test/nullable.mly)
+
+(rule
+ (target arrays.mly)
+ (action (copy ../../test/multi.mly %{target})))
+
+(rule
+ (target balanced.mly)
+ (action (copy ../../test/eof.mly %{target})))

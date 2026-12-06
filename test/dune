@@ -1,3 +1,6 @@
+(copy_files ../example/config.mly)
+(copy_files ../example/diagnostics.json)
+
 (rule
  (targets arith.ml arith.mli arith.cmly)
  (deps arith.mly)
