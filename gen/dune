@@ -1,3 +1,8 @@
 (executable
  (name embed)
  (modules embed))
+
+(executable
+ (name site)
+ (modules site)
+ (libraries lrdiag yojson))

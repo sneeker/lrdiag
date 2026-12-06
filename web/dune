@@ -1,0 +1,11 @@
+(executable
+ (name web)
+ (modes js)
+ (libraries lrui))
+
+(rule
+ (targets index.html)
+ (deps web.bc.js vendor/viz.js (glob_files examples/*.mly))
+ (action
+  (with-stdout-to index.html
+   (run ../gen/site.exe web.bc.js vendor/viz.js examples/arith.mly examples/config.mly examples/nullable.mly examples/arrays.mly examples/balanced.mly))))

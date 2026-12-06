@@ -1,0 +1,5 @@
+viz.js is dist/viz-global.js from the npm package @viz-js/viz 3.31.0, https://github.com/mdaines/viz-js
+
+Viz.js is copyright Michael Daines and released under the MIT licence
+
+It contains Graphviz 16.1.0 (Eclipse Public License 1.0, https://graphviz.org) and Expat (MIT licence) in object code form
