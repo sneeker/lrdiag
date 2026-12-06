@@ -1,0 +1,8 @@
+(menhir
+ (modules config)
+ (flags --table))
+
+(executable
+ (name replay)
+ (modules ast config tokens replay)
+ (libraries menhirLib))

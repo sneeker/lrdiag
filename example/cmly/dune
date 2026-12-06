@@ -1,0 +1,5 @@
+(rule
+ (targets config.cmly config.ml config.mli)
+ (deps ../config.mly)
+ (action
+  (run menhir --table --cmly --base config %{deps})))

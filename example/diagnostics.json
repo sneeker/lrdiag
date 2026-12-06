@@ -1,0 +1,113 @@
+{
+  "lrdiag": 1,
+  "entry": "program",
+  "cases": [
+    {
+      "id": "item-start",
+      "prefix": [],
+      "lookahead": "COMMA",
+      "diagnostic": "Expected a setting such as `name = value;` or a block such as `name { ... }`."
+    },
+    {
+      "id": "after-name",
+      "prefix": [
+        "IDENT"
+      ],
+      "lookahead": "COMMA",
+      "diagnostic": "After a name, write `=` to assign a value or `{` to open a block."
+    },
+    {
+      "id": "assignment-value",
+      "prefix": [
+        "IDENT",
+        "EQUAL"
+      ],
+      "lookahead": "COMMA",
+      "diagnostic": "Expected a value after `=`: a string, a number, true, false, a name or a list in brackets."
+    },
+    {
+      "id": "block-body-start",
+      "prefix": [
+        "IDENT",
+        "LBRACE"
+      ],
+      "lookahead": "COMMA",
+      "diagnostic": "Inside a block, expected a setting, a nested block or `}` to close the block."
+    },
+    {
+      "id": "assignment-semicolon",
+      "prefix": [
+        "IDENT",
+        "EQUAL",
+        "FALSE"
+      ],
+      "lookahead": "COMMA",
+      "diagnostic": "This setting is missing its terminating `;`."
+    },
+    {
+      "id": "list-start",
+      "prefix": [
+        "IDENT",
+        "EQUAL",
+        "LBRACKET"
+      ],
+      "lookahead": "COMMA",
+      "diagnostic": "Expected a list element or `]` after `[`."
+    },
+    {
+      "id": "after-item",
+      "prefix": [
+        "IDENT",
+        "LBRACE",
+        "RBRACE"
+      ],
+      "lookahead": "COMMA",
+      "diagnostic": "Expected another setting or block, `}` to close the enclosing block, or the end of the file."
+    },
+    {
+      "id": "stray-closing-brace",
+      "prefix": [
+        "IDENT",
+        "LBRACE",
+        "RBRACE"
+      ],
+      "lookahead": "RBRACE",
+      "diagnostic": "This `}` does not close any block."
+    },
+    {
+      "id": "list-after-element",
+      "prefix": [
+        "IDENT",
+        "EQUAL",
+        "LBRACKET",
+        "FALSE"
+      ],
+      "lookahead": "EOF",
+      "diagnostic": "Expected `,` before the next list element or `]` to close the list."
+    },
+    {
+      "id": "list-after-comma",
+      "prefix": [
+        "IDENT",
+        "EQUAL",
+        "LBRACKET",
+        "FALSE",
+        "COMMA"
+      ],
+      "lookahead": "COMMA",
+      "diagnostic": "Expected a list element after `,`."
+    },
+    {
+      "id": "unclosed-block",
+      "prefix": [
+        "IDENT",
+        "LBRACE",
+        "IDENT",
+        "LBRACE",
+        "RBRACE"
+      ],
+      "lookahead": "EOF",
+      "diagnostic": "This block is missing its closing `}`."
+    }
+  ]
+}
