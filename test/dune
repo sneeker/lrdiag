@@ -1,0 +1,185 @@
+(rule
+ (targets arith.ml arith.mli arith.cmly)
+ (deps arith.mly)
+ (action
+  (run menhir --table --cmly --base arith %{deps})))
+
+(rule
+ (targets nullable.ml nullable.mli nullable.cmly)
+ (deps nullable.mly)
+ (action
+  (run menhir --table --cmly --base nullable %{deps})))
+
+(rule
+ (targets onerror.ml onerror.mli onerror.cmly)
+ (deps onerror.mly)
+ (action
+  (run menhir --table --cmly --base onerror %{deps})))
+
+(rule
+ (targets plain.ml plain.mli plain.cmly)
+ (deps plain.mly)
+ (action
+  (run menhir --table --cmly --base plain %{deps})))
+
+(rule
+ (targets multi.ml multi.mli multi.cmly)
+ (deps multi.mly)
+ (action
+  (run menhir --table --cmly --base multi %{deps})))
+
+(rule
+ (targets eof.ml eof.mli eof.cmly)
+ (deps eof.mly)
+ (action
+  (run menhir --table --cmly --base eof %{deps})))
+
+(rule
+ (targets config.ml config.mli config.cmly)
+ (deps config.mly)
+ (action
+  (run menhir --table --cmly --base config %{deps})))
+
+(rule
+ (targets include.ml include.mli include.cmly)
+ (deps include.mly)
+ (action
+  (run menhir --table --cmly --base include %{deps})))
+
+(rule
+ (targets renumbered.ml renumbered.mli renumbered.cmly)
+ (deps renumbered.mly)
+ (action
+  (run menhir --table --cmly --base renumbered %{deps})))
+
+(rule
+ (targets errtok.ml errtok.mli errtok.cmly)
+ (deps errtok.mly)
+ (action
+  (run menhir --table --cmly --base errtok %{deps})))
+
+(rule
+ (deps arith.mly)
+ (action
+  (with-stdout-to arith.messages (run menhir --list-errors %{deps}))))
+
+(rule
+ (deps nullable.mly)
+ (action
+  (with-stdout-to nullable.messages (run menhir --list-errors %{deps}))))
+
+(rule
+ (deps onerror.mly)
+ (action
+  (with-stdout-to onerror.messages (run menhir --list-errors %{deps}))))
+
+(rule
+ (deps plain.mly)
+ (action
+  (with-stdout-to plain.messages (run menhir --list-errors %{deps}))))
+
+(rule
+ (deps multi.mly)
+ (action
+  (with-stdout-to multi.messages (run menhir --list-errors %{deps}))))
+
+(rule
+ (deps eof.mly)
+ (action
+  (with-stdout-to eof.messages (run menhir --list-errors %{deps}))))
+
+(rule
+ (deps config.mly)
+ (action
+  (with-stdout-to config.messages (run menhir --list-errors %{deps}))))
+
+(rule
+ (deps include.mly)
+ (action
+  (with-stdout-to include.messages (run menhir --list-errors %{deps}))))
+
+(rule
+ (deps renumbered.mly)
+ (action
+  (with-stdout-to renumbered.messages (run menhir --list-errors %{deps}))))
+
+(rule
+ (targets arith_lalr.cmly arith_lalr.ml arith_lalr.mli)
+ (deps arith.mly)
+ (action
+  (run menhir --lalr --table --cmly --base arith_lalr %{deps})))
+
+(rule
+ (targets nullable_lalr.cmly nullable_lalr.ml nullable_lalr.mli)
+ (deps nullable.mly)
+ (action
+  (run menhir --lalr --table --cmly --base nullable_lalr %{deps})))
+
+(rule
+ (targets onerror_lalr.cmly onerror_lalr.ml onerror_lalr.mli)
+ (deps onerror.mly)
+ (action
+  (run menhir --lalr --table --cmly --base onerror_lalr %{deps})))
+
+(rule
+ (targets plain_lalr.cmly plain_lalr.ml plain_lalr.mli)
+ (deps plain.mly)
+ (action
+  (run menhir --lalr --table --cmly --base plain_lalr %{deps})))
+
+(rule
+ (targets multi_lalr.cmly multi_lalr.ml multi_lalr.mli)
+ (deps multi.mly)
+ (action
+  (run menhir --lalr --table --cmly --base multi_lalr %{deps})))
+
+(rule
+ (targets eof_lalr.cmly eof_lalr.ml eof_lalr.mli)
+ (deps eof.mly)
+ (action
+  (run menhir --lalr --table --cmly --base eof_lalr %{deps})))
+
+(rule
+ (targets config_lalr.cmly config_lalr.ml config_lalr.mli)
+ (deps config.mly)
+ (action
+  (run menhir --lalr --table --cmly --base config_lalr %{deps})))
+
+(rule
+ (targets include_lalr.cmly include_lalr.ml include_lalr.mli)
+ (deps include.mly)
+ (action
+  (run menhir --lalr --table --cmly --base include_lalr %{deps})))
+
+(rule
+ (targets renumbered_lalr.cmly renumbered_lalr.ml renumbered_lalr.mli)
+ (deps renumbered.mly)
+ (action
+  (run menhir --lalr --table --cmly --base renumbered_lalr %{deps})))
+
+(test
+ (name main)
+ (modules main harness fixtures ast arith nullable onerror plain multi eof config include renumbered)
+ (libraries lrdiag menhirLib yojson)
+ (deps arith.cmly arith.messages nullable.cmly nullable.messages onerror.cmly onerror.messages plain.cmly plain.messages multi.cmly multi.messages eof.cmly eof.messages config.cmly config.messages include.cmly include.messages renumbered.cmly renumbered.messages errtok.cmly errtok.mly diagnostics.json arith.mly arith_lalr.cmly nullable.mly nullable_lalr.cmly onerror.mly onerror_lalr.cmly plain.mly plain_lalr.cmly multi.mly multi_lalr.cmly eof.mly eof_lalr.cmly config.mly config_lalr.cmly include.mly include_lalr.cmly renumbered.mly renumbered_lalr.cmly)
+ (action
+  (run %{test} %{exe:../bin/main.exe})))
+
+(rule
+ (alias runtest)
+ (enabled_if %{bin-available:node})
+ (deps visual.js include.cmly diagnostics.json %{exe:../bin/main.exe})
+ (action
+  (with-outputs-to visual.out
+   (progn
+    (with-accepted-exit-codes 1
+     (run %{exe:../bin/main.exe} check include.cmly --start program diagnostics.json --report visual.html))
+    (run node visual.js %{exe:../bin/main.exe} include.cmly visual.html)))))
+
+(rule
+ (alias runtest)
+ (enabled_if %{bin-available:node})
+ (deps web.js %{exe:../bin/main.exe} ../web/web.bc.js arith.mly nullable.mly onerror.mly plain.mly multi.mly eof.mly config.mly include.mly renumbered.mly errtok.mly)
+ (action
+  (with-outputs-to web.out
+   (run node web.js %{exe:../bin/main.exe} ../web/web.bc.js arith.mly nullable.mly onerror.mly plain.mly multi.mly eof.mly config.mly include.mly renumbered.mly errtok.mly))))
